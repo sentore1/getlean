@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-gray-900 antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .luxury-gradient {
+    @apply bg-gradient-to-br from-luxury-cream via-white to-luxury-gold/20;
+  }
+  
+  .gold-gradient {
+    @apply bg-gradient-to-r from-luxury-gold to-yellow-600;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-luxury-gold via-yellow-600 to-luxury-brown;
+  }
+  
+  .luxury-card {
+    @apply bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 border border-luxury-gold/20;
+  }
+  
+  .btn-luxury {
+    @apply px-8 py-4 bg-luxury-dark text-white font-medium tracking-wider uppercase text-sm hover:bg-luxury-brown transition-all duration-300 border-2 border-luxury-dark hover:border-luxury-gold;
+  }
+  
+  .btn-luxury-outline {
+    @apply px-8 py-4 bg-transparent text-luxury-dark font-medium tracking-wider uppercase text-sm border-2 border-luxury-dark hover:bg-luxury-dark hover:text-white transition-all duration-300;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B7355;
+}

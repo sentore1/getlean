@@ -1,0 +1,180 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                   🎥 HERO VIDEO - QUICK SETUP GUIDE                        ║
+║                                                                            ║
+║              Add "Woman Running in Flower Field" to Your Hero              ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ WHAT'S BEEN DONE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Hero component updated with video background support
+✓ Auto-play and loop functionality added
+✓ Elegant gradient overlay for text readability
+✓ White text styling optimized for video
+✓ Frosted glass effect on category pills
+✓ Fallback poster image for loading state
+✓ Mobile-responsive video player
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎬 ADD YOUR VIDEO (3 STEPS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: GET YOUR VIDEO
+   • Download "Woman Running in Flower Field" video
+   • Or find one on Pexels/Pixabay (search: "woman running field")
+   • Format: MP4 (H.264)
+   • Recommended size: 5-10MB
+
+STEP 2: PLACE THE VIDEO
+   Create this structure:
+   
+   your-project/
+   └── public/
+       └── videos/
+           └── woman-running-flower-field.mp4  ← Put video here
+
+   Exact filename required: woman-running-flower-field.mp4
+
+STEP 3: LAUNCH
+   $ npm run dev
+   
+   Open http://localhost:3000 - Your video will play! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔍 FIND FREE STOCK VIDEOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Where to download:
+   🎬 Pexels:  https://pexels.com/search/videos/woman%20running%20field
+   🎬 Pixabay: https://pixabay.com/videos/search/woman%20running%20nature/
+   🎬 Coverr:  https://coverr.co
+
+Search terms:
+   • "woman running flower field"
+   • "woman running nature"
+   • "fitness outdoor running"
+   • "woman jogging field"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚙️ VIDEO REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPTIMAL SETTINGS:
+   Format:      MP4 (H.264 codec)
+   Resolution:  1920x1080 (Full HD)
+   File Size:   5-10MB (compress if needed)
+   Duration:    10-30 seconds
+   Aspect:      16:9
+
+COMPRESSION TOOLS (if video is too large):
+   Online:
+   • https://www.freeconvert.com/video-compressor
+   • https://www.videosmaller.com
+   • https://www.clideo.com/compress-video
+   
+   Desktop:
+   • HandBrake (free)
+   • VLC Media Player
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎨 WHAT YOU'LL SEE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Hero Section Now Features:
+   ✨ Full-screen video background (looping)
+   ✨ Elegant gradient overlay (dark to light)
+   ✨ White text with drop shadow for contrast
+   ✨ Frosted glass category buttons
+   ✨ Premium product showcase cards over video
+   ✨ Smooth autoplay (muted, no user action needed)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚨 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ VIDEO NOT SHOWING?
+   → Check file location: public/videos/woman-running-flower-field.mp4
+   → Verify filename exactly matches (case-sensitive)
+   → Restart dev server (Ctrl+C, then npm run dev)
+   → Check browser console (F12) for errors
+
+❌ VIDEO TOO LARGE/SLOW?
+   → Compress video to 5-10MB using tools above
+   → Lower resolution to 1280x720
+   → Use shorter video clip (15-20 seconds)
+
+❌ VIDEO NOT LOOPING?
+   → Already configured - check video file isn't corrupted
+   → Try different video file
+
+❌ TEXT HARD TO READ?
+   → Edit src/components/Hero.jsx
+   → Find: from-black/40 via-black/20
+   → Change to: from-black/60 via-black/40 (darker overlay)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 ALTERNATIVE: USE VIDEO URL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+If your video is hosted online:
+
+Edit: src/components/Hero.jsx (line ~27)
+
+Change:
+   <source src="/videos/woman-running-flower-field.mp4" type="video/mp4" />
+
+To:
+   <source src="https://your-url.com/video.mp4" type="video/mp4" />
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+After adding video:
+
+□ Video file is MP4 format
+□ Placed in: public/videos/woman-running-flower-field.mp4
+□ Filename matches exactly
+□ Dev server restarted
+□ Video plays automatically
+□ Video loops seamlessly
+□ No audio plays (muted)
+□ Text is readable
+□ Works on mobile
+□ File size under 15MB
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 MORE HELP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Detailed Guide:      VIDEO_SETUP.md
+Video Folder Info:   public/videos/README.md
+Troubleshooting:     TROUBLESHOOTING.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💡 PRO TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Use short video clips (10-30 seconds) for seamless loops
+✓ Compress videos to under 10MB for faster loading
+✓ Test on mobile - videos use more data/battery
+✓ Choose videos with natural movement for best effect
+✓ Ensure video has good color contrast for white text
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                     🎬 READY TO ADD YOUR VIDEO!                            ║
+║                                                                            ║
+║                  1. Get video (MP4 format)                                 ║
+║                  2. Place in public/videos/                                ║
+║                  3. Name: woman-running-flower-field.mp4                   ║
+║                  4. npm run dev                                            ║
+║                                                                            ║
+║                        Enjoy your luxury hero! ✨                          ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝

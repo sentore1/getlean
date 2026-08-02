@@ -1,0 +1,148 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                🎥 YOUTUBE VIDEO BACKGROUND - QUICK SETUP                   ║
+║                                                                            ║
+║         "Black girl running peaceful in the field full of flowers"        ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ 3-STEP SETUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: GET VIDEO ID
+   Go to your YouTube video
+   Copy the URL from address bar
+   
+   Example URLs:
+   https://www.youtube.com/watch?v=ABC123XYZ
+                                    ^^^^^^^^^^^
+                                    Video ID
+   
+   Or:
+   https://youtu.be/ABC123XYZ
+                    ^^^^^^^^^^^
+                    Video ID
+
+STEP 2: UPDATE HERO.JSX
+   Open:  src/components/Hero.jsx
+   Find:  Line ~20
+   Look for: YOUR_VIDEO_ID (appears TWICE)
+   
+   Replace BOTH with your actual video ID
+   
+   Before:
+   src="...embed/YOUR_VIDEO_ID?...&playlist=YOUR_VIDEO_ID"
+   
+   After (example):
+   src="...embed/dQw4w9WgXcQ?...&playlist=dQw4w9WgXcQ"
+   
+   ⚠️ IMPORTANT: Replace it in TWO places!
+
+STEP 3: LAUNCH
+   $ npm run dev
+   
+   Open http://localhost:3000
+   Your YouTube video will play! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔍 FINDING YOUR VIDEO ID
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+From: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+Copy: dQw4w9WgXcQ
+
+From: https://youtu.be/dQw4w9WgXcQ
+Copy: dQw4w9WgXcQ
+
+From: https://m.youtube.com/watch?v=dQw4w9WgXcQ
+Copy: dQw4w9WgXcQ
+
+It's the part after "watch?v=" or "youtu.be/"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 EXACT EDIT NEEDED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+File: src/components/Hero.jsx
+
+Find this line (around line 20):
+
+src="https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&modestbranding=1&playlist=YOUR_VIDEO_ID"
+
+Replace YOUR_VIDEO_ID with your actual ID from YouTube
+
+Example if your video ID is "abc123":
+
+src="https://www.youtube.com/embed/abc123?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&modestbranding=1&playlist=abc123"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ WHAT WILL HAPPEN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+After setup, your hero section will:
+   ✨ Show YouTube video as full background
+   ✨ Auto-play the video (muted)
+   ✨ Loop continuously
+   ✨ No visible controls
+   ✨ Minimal YouTube branding
+   ✨ White text overlay for readability
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️ TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ Video not showing?
+   → Check if YOU replaced YOUR_VIDEO_ID
+   → Check if you replaced it in BOTH places
+   → Verify video ID is correct (no spaces)
+
+❌ Video doesn't autoplay?
+   → Some browsers block autoplay
+   → Make sure mute=1 is in the URL
+   → Try a different browser
+
+❌ Video not looping?
+   → Check that playlist=VIDEO_ID matches embed/VIDEO_ID
+   → They must be the same!
+
+❌ "Video unavailable" message?
+   → Video may not allow embedding
+   → Check video privacy settings
+   → Download video instead (see alternative below)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💡 BETTER ALTERNATIVE: DOWNLOAD THE VIDEO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For better performance:
+
+1. Download video from YouTube
+   Use: https://yt1s.com or https://y2mate.com
+   
+2. Save as: public/videos/woman-running-flower-field.mp4
+   
+3. Hero.jsx will automatically use local video
+   (Faster, more reliable, works offline!)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 MORE HELP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Detailed guide:  YOUTUBE_VIDEO_SETUP.md
+Local video:     VIDEO_SETUP.md
+Problems:        TROUBLESHOOTING.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                        🎬 READY TO GO!                                     ║
+║                                                                            ║
+║                  1. Get video ID from YouTube URL                          ║
+║                  2. Replace YOUR_VIDEO_ID in Hero.jsx                      ║
+║                  3. npm run dev                                            ║
+║                                                                            ║
+║                     Your video will play! ✨                               ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
