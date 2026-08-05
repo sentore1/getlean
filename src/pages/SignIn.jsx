@@ -24,7 +24,7 @@ const SignIn = () => {
       if (result.error) throw result.error
 
       // Successfully signed in, redirect to dashboard
-      navigate('/')
+      navigate('/dashboard')
     } catch (error) {
       setError(error.message)
     } finally {

@@ -1,0 +1,79 @@
+═══════════════════════════════════════════════════════
+       MY POLAR PRODUCT PRICE IDs
+═══════════════════════════════════════════════════════
+
+Copy your Price IDs from Polar dashboard and paste them here,
+then copy them into your code files.
+
+Instructions:
+1. Go to https://polar.sh/dashboard
+2. Click "Products" 
+3. Click on each product
+4. Copy the Price ID (starts with prcp_)
+5. Paste below
+
+
+┌─────────────────────────────────────────────────────┐
+│  PLAN 1: Starter ($15/month)                        │
+├─────────────────────────────────────────────────────┤
+│  Price ID:                                          │
+│  prcp_                                              │
+│                                                     │
+│  Copy from: Dashboard → Products → Starter → Prices│
+└─────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────┐
+│  PLAN 2: Essential ($25/month)                      │
+├─────────────────────────────────────────────────────┤
+│  Price ID:                                          │
+│  prcp_                                              │
+│                                                     │
+│  Copy from: Dashboard → Products → Essential → Prices
+└─────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────┐
+│  PLAN 3: Premium ($35/month)                        │
+├─────────────────────────────────────────────────────┤
+│  Price ID:                                          │
+│  prcp_                                              │
+│                                                     │
+│  Copy from: Dashboard → Products → Premium → Prices│
+└─────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────┐
+│  PLAN 4: Elite ($45/month)                          │
+├─────────────────────────────────────────────────────┤
+│  Price ID:                                          │
+│  prcp_                                              │
+│                                                     │
+│  Copy from: Dashboard → Products → Elite → Prices  │
+└─────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════
+       AFTER FILLING IN THE IDs ABOVE
+═══════════════════════════════════════════════════════
+
+Next Steps:
+
+1. Open: src/pages/Pricing.jsx
+
+2. Find the "plans" array (around line 13)
+
+3. Replace each polarProductId with your Price IDs above
+
+4. Example:
+   polarProductId: 'prcp_2a7b8c9d...'  ← paste your ID here
+
+5. Save the file (Ctrl+S)
+
+6. Restart dev server:
+   Ctrl+C
+   npm run dev
+
+7. Test on pricing page!
+
+═══════════════════════════════════════════════════════

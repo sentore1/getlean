@@ -4,12 +4,38 @@ const POLAR_API_URL = import.meta.env.VITE_POLAR_API_URL || 'https://api.polar.s
 const POLAR_ACCESS_TOKEN = import.meta.env.VITE_POLAR_ACCESS_TOKEN
 const POLAR_ORGANIZATION_ID = import.meta.env.VITE_POLAR_ORGANIZATION_ID
 
+// Demo mode - set this to true to test without Polar configured
+const DEMO_MODE = !POLAR_ACCESS_TOKEN || !POLAR_ORGANIZATION_ID || 
+                  POLAR_ACCESS_TOKEN.includes('your_') || 
+                  POLAR_ORGANIZATION_ID.includes('your_') ||
+                  POLAR_ORGANIZATION_ID === ''
+
+if (DEMO_MODE) {
+  console.warn('🎭 POLAR DEMO MODE: Running without real Polar integration')
+  console.warn('To enable real payments:')
+  console.warn('1. Set VITE_POLAR_ORGANIZATION_ID in .env.local')
+  console.warn('2. Set valid VITE_POLAR_ACCESS_TOKEN in .env.local')
+  console.warn('3. Restart dev server')
+}
+
 /**
  * Polar API client for making authenticated requests
  */
 const polarFetch = async (endpoint, options = {}) => {
+  // Validate configuration
+  if (!POLAR_ACCESS_TOKEN || POLAR_ACCESS_TOKEN.includes('your_')) {
+    throw new Error('Polar access token is not configured. Please check your .env.local file.')
+  }
+  
+  if (!POLAR_ORGANIZATION_ID || POLAR_ORGANIZATION_ID.includes('your_') || POLAR_ORGANIZATION_ID === '') {
+    throw new Error('Polar organization ID is not configured. Please check your .env.local file.')
+  }
+
   try {
-    const response = await fetch(`${POLAR_API_URL}${endpoint}`, {
+    const url = `${POLAR_API_URL}${endpoint}`
+    console.log('Polar API Request:', url)
+    
+    const response = await fetch(url, {
       ...options,
       headers: {
         'Authorization': `Bearer ${POLAR_ACCESS_TOKEN}`,
@@ -19,7 +45,9 @@ const polarFetch = async (endpoint, options = {}) => {
     })
 
     if (!response.ok) {
-      throw new Error(`Polar API error: ${response.statusText}`)
+      const errorText = await response.text()
+      console.error('Polar API Error Response:', errorText)
+      throw new Error(`Polar API error (${response.status}): ${response.statusText} - ${errorText}`)
     }
 
     return await response.json()
@@ -33,6 +61,38 @@ const polarFetch = async (endpoint, options = {}) => {
  * Get all available products/subscriptions
  */
 export const getProducts = async () => {
+  // Demo mode - return mock products
+  if (DEMO_MODE) {
+    return {
+      products: [
+        {
+          id: 'demo_starter',
+          name: 'Starter',
+          description: 'Perfect for beginners',
+          price: 1500, // $15 in cents
+        },
+        {
+          id: 'demo_essential',
+          name: 'Essential',
+          description: 'Get workout or nutrition guidance',
+          price: 2900, // $29 in cents
+        },
+        {
+          id: 'demo_premium',
+          name: 'Premium',
+          description: 'Complete fitness solution',
+          price: 3900, // $39 in cents
+        },
+        {
+          id: 'demo_elite',
+          name: 'Elite',
+          description: 'Everything included',
+          price: 4900, // $49 in cents
+        }
+      ]
+    }
+  }
+
   try {
     const data = await polarFetch(`/v1/products?organization_id=${POLAR_ORGANIZATION_ID}`)
     return data
@@ -62,17 +122,50 @@ export const getProduct = async (productId) => {
  * @param {object} customerInfo - Customer information (email, name, etc.)
  */
 export const createCheckoutSession = async (productId, successUrl, customerInfo = {}) => {
+  // Demo mode - simulate checkout
+  if (DEMO_MODE) {
+    console.log('🎭 DEMO MODE: Simulating checkout...')
+    console.log('Product:', productId)
+    console.log('Customer:', customerInfo)
+    
+    // Show demo message
+    alert(`🎭 DEMO MODE: Polar is not configured yet!\n\nTo enable real payments:\n1. Get your Organization ID from https://polar.sh/dashboard\n2. Add it to .env.local\n3. Get a valid access token\n4. Restart dev server\n\nFor now, simulating successful checkout...`)
+    
+    // Simulate redirect to success page
+    setTimeout(() => {
+      window.location.href = successUrl
+    }, 1500)
+    
+    return {
+      url: successUrl,
+      demo: true
+    }
+  }
+
   try {
-    const data = await polarFetch('/v1/checkouts', {
+    const payload = {
+      product_price_id: productId, // Polar uses product_price_id
+      success_url: successUrl,
+      customer_email: customerInfo.email,
+    }
+    
+    // Add optional fields if provided
+    if (customerInfo.name) {
+      payload.customer_name = customerInfo.name
+    }
+    
+    if (customerInfo.metadata) {
+      payload.metadata = customerInfo.metadata
+    }
+    
+    console.log('Creating checkout with payload:', payload)
+    
+    const data = await polarFetch('/v1/checkouts/custom', {
       method: 'POST',
-      body: JSON.stringify({
-        product_id: productId,
-        success_url: successUrl,
-        customer_email: customerInfo.email,
-        customer_name: customerInfo.name,
-        metadata: customerInfo.metadata || {},
-      }),
+      body: JSON.stringify(payload),
     })
+    
+    console.log('Checkout created:', data)
     return data
   } catch (error) {
     console.error('Error creating checkout session:', error)
@@ -164,5 +257,6 @@ export const initializeCheckout = (checkoutId, container) => {
 export const polarConfig = {
   apiUrl: POLAR_API_URL,
   organizationId: POLAR_ORGANIZATION_ID,
-  isConfigured: !!(POLAR_ACCESS_TOKEN && POLAR_ORGANIZATION_ID),
+  isConfigured: !DEMO_MODE,
+  demoMode: DEMO_MODE,
 }

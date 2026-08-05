@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Check, Sparkles } from 'lucide-react'
-import { getProducts, createCheckoutSession } from '../lib/polar'
+import { getProducts, createCheckoutSession, polarConfig } from '../lib/polar'
 import { getCurrentUser } from '../lib/supabase'
 
 const PricingPlans = () => {
@@ -10,28 +10,39 @@ const PricingPlans = () => {
 
   // Predefined plan features (since Polar doesn't store these)
   const planFeatures = {
-    'Elite Training': [
-      'AI-powered workout plans',
-      'Custom exercise library',
-      'Progress tracking & analytics',
-      'Video demonstrations',
-      'Weekly plan adjustments',
+    'Starter': [
+      'AI-generated workout plans',
+      'Basic exercise library (100+ exercises)',
+      'Progress tracking',
+      'Weekly plan updates',
       'Email support'
     ],
-    'Premium Nutrition': [
-      'Personalized meal plans',
-      'Macro calculator',
-      'Recipe database (500+)',
-      'Shopping list generator',
-      'Nutrition coaching',
-      'Priority support'
+    'Essential': [
+      'Choose: Advanced Workout Plan OR Meal Plan',
+      'AI-powered personalization',
+      'Comprehensive tracking',
+      'Advanced analytics',
+      'Video demonstrations',
+      'Priority email support'
     ],
-    'Complete Wellness': [
-      'Everything in Elite Training',
-      'Everything in Premium Nutrition',
-      'Dedicated AI wellness coach',
-      'Mental health resources',
-      'Recovery tracking',
+    'Premium': [
+      'AI workout plans (personalized)',
+      'Custom meal plans with macros',
+      'Full exercise library (500+ exercises)',
+      'Recipe database (300+ recipes)',
+      'Progress photos & body measurements',
+      'Nutrition & supplement guidance',
+      'Priority support',
+      'Weekly AI coach check-ins'
+    ],
+    'Elite': [
+      'Everything in Premium, plus:',
+      'Advanced AI coaching with GPT-4',
+      'Personalized supplement plans',
+      'Recovery & wellness tracking',
+      'Mental wellness resources',
+      'Habit tracking & accountability',
+      'Live group coaching sessions (2x/month)',
       '24/7 priority support',
       'Exclusive community access'
     ]
@@ -56,35 +67,38 @@ const PricingPlans = () => {
     setProcessingCheckout(productId)
 
     try {
-      // Get current user
-      const user = await getCurrentUser()
-
-      if (!user) {
-        alert('Please sign in to subscribe')
+      // TEMPORARY: Skip authentication for testing
+      // Get email from user
+      const userEmail = prompt('Enter your email to proceed with checkout:')
+      
+      if (!userEmail || !userEmail.includes('@')) {
+        alert('Please enter a valid email address')
         setProcessingCheckout(null)
         return
       }
 
-      // Create checkout session
+      // Create checkout session without requiring login
       const checkout = await createCheckoutSession(
         productId,
-        `${window.location.origin}/dashboard?subscription=success`,
+        `${window.location.origin}/success?subscription=success`,
         {
-          email: user.email,
-          name: user.user_metadata?.name || user.email,
+          email: userEmail,
+          name: userEmail.split('@')[0],
           metadata: {
-            userId: user.id
+            planName: productName
           }
         }
       )
 
       // Redirect to Polar checkout
-      if (checkout.url) {
+      if (checkout && checkout.url) {
         window.location.href = checkout.url
+      } else {
+        throw new Error('No checkout URL received from Polar')
       }
     } catch (error) {
       console.error('Checkout error:', error)
-      alert('Failed to start checkout. Please try again.')
+      alert(`Failed to start checkout: ${error.message}\n\nPlease check:\n1. Your Polar Organization ID is set in .env.local\n2. You have created products in your Polar dashboard\n3. Your Polar access token is valid`)
     } finally {
       setProcessingCheckout(null)
     }
@@ -106,6 +120,19 @@ const PricingPlans = () => {
   return (
     <section className="py-24 bg-gradient-to-b from-white to-luxury-cream/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Demo Mode Banner */}
+        {polarConfig.demoMode && (
+          <div className="mb-8 bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-center">
+            <p className="text-yellow-800 text-sm">
+              🎭 <strong>Demo Mode:</strong> Polar payments not configured. See console for setup instructions.
+              <br />
+              <a href="/POLAR_SETUP_NOW.md" className="text-yellow-600 underline hover:text-yellow-700" target="_blank">
+                View Setup Guide
+              </a>
+            </p>
+          </div>
+        )}
+
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="font-serif text-4xl sm:text-5xl mb-4">

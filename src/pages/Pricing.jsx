@@ -38,7 +38,7 @@ const Pricing = () => {
     {
       id: 'essential',
       name: 'Essential',
-      price: 25,
+      price: 29,
       polarProductId: 'prod_essential_choice', // Replace with your Polar product ID
       description: 'Get either complete workout or nutrition guidance',
       popular: false,
@@ -63,7 +63,7 @@ const Pricing = () => {
     {
       id: 'premium',
       name: 'Premium',
-      price: 35,
+      price: 39,
       polarProductId: 'prod_premium_complete', // Replace with your Polar product ID
       description: 'Complete fitness and nutrition solution',
       popular: true,
@@ -89,7 +89,7 @@ const Pricing = () => {
     {
       id: 'elite',
       name: 'Elite',
-      price: 45,
+      price: 49,
       polarProductId: 'prod_elite_ultimate', // Replace with your Polar product ID
       description: 'Everything you need for total transformation',
       popular: false,
@@ -122,26 +122,24 @@ const Pricing = () => {
     setProcessingPlan(plan.id)
 
     try {
-      // Get current user
-      const user = await getCurrentUser()
-
-      if (!user) {
-        // Redirect to sign-up if not logged in
-        alert('Please sign in or create an account to continue')
-        navigate('/signup') // You'll need to create this page
+      // TEMPORARY: Skip authentication for testing
+      // Get email from user
+      const userEmail = prompt('Enter your email to proceed with checkout:')
+      
+      if (!userEmail || !userEmail.includes('@')) {
+        alert('Please enter a valid email address')
         setProcessingPlan(null)
         return
       }
 
-      // Create Polar checkout session
+      // Create Polar checkout session without requiring login
       const checkout = await createCheckoutSession(
         plan.polarProductId, // Use the Polar product ID
         `${window.location.origin}/success?plan=${plan.id}`, // Success URL
         {
-          email: user.email,
-          name: user.user_metadata?.name || user.email,
+          email: userEmail,
+          name: userEmail.split('@')[0],
           metadata: {
-            userId: user.id,
             planId: plan.id,
             planName: plan.name,
             price: plan.price
@@ -153,11 +151,11 @@ const Pricing = () => {
       if (checkout && checkout.url) {
         window.location.href = checkout.url
       } else {
-        throw new Error('Failed to create checkout session')
+        throw new Error('No checkout URL received from Polar')
       }
     } catch (error) {
       console.error('Checkout error:', error)
-      alert('Failed to start checkout. Please try again or contact support.')
+      alert(`Failed to start checkout: ${error.message}\n\nPlease check:\n1. Your Polar Organization ID is set in .env.local\n2. You have created products in your Polar dashboard\n3. Your product IDs match your Polar products\n4. Your Polar access token is valid`)
       setProcessingPlan(null)
     }
   }

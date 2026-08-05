@@ -1,0 +1,88 @@
+╔══════════════════════════════════════════════════════╗
+║        🎯 QUICK POLAR SETUP - 3 STEPS ONLY!        ║
+╚══════════════════════════════════════════════════════╝
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  STEP 1: GET NEW ACCESS TOKEN                     ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Your current token is expired!
+
+1. Go to: https://polar.sh/dashboard
+2. Click profile → Settings → API
+3. Click "Create Token"
+4. Copy the new token
+5. Open: c:\learn\.env.local
+6. Replace this line:
+   
+   VITE_POLAR_ACCESS_TOKEN=polar_oat_NEW_TOKEN_HERE
+
+7. Save file (Ctrl+S)
+
+✅ Token starts with: polar_oat_
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  STEP 2: GET YOUR PRODUCT PRICE IDS              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Option A - Auto Fetch (Easiest):
+  Run in terminal: node fetch-polar-products.js
+  (Copy the Price IDs shown)
+
+Option B - Manual:
+  1. Go to: https://polar.sh/dashboard
+  2. Click: Products
+  3. Click on each product
+  4. Copy Price ID (starts with prcp_)
+  5. Save them in: MY_POLAR_PRICE_IDS.txt
+
+✅ Price IDs start with: prcp_
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  STEP 3: ADD PRICE IDS TO CODE                    ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+1. Open: c:\learn\src\pages\Pricing.jsx
+
+2. Find line 17 (or search for "polarProductId"):
+
+3. Replace each one:
+
+   BEFORE:
+   polarProductId: 'prod_starter_workout',
+   
+   AFTER:
+   polarProductId: 'prcp_YOUR_PRICE_ID_HERE',
+
+4. Do this for all 4 plans
+
+5. Save file (Ctrl+S)
+
+6. Restart dev server:
+   Ctrl+C
+   npm run dev
+
+7. Test on pricing page!
+
+
+══════════════════════════════════════════════════════
+
+                    THAT'S IT! ✅
+
+══════════════════════════════════════════════════════
+
+After these 3 steps:
+✅ Demo mode banner will disappear
+✅ Real Polar checkout will work
+✅ Payments will be processed
+
+══════════════════════════════════════════════════════
+
+Need more detailed help?
+→ See: POLAR_INTEGRATION_CHECKLIST.md
+→ See: HOW_TO_ADD_PRICES.md
+
+══════════════════════════════════════════════════════

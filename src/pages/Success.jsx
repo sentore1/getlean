@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { CheckCircle, ArrowRight, Sparkles } from 'lucide-react'
+import { polarConfig } from '../lib/polar'
 
 const Success = () => {
   const navigate = useNavigate()
@@ -23,6 +24,16 @@ const Success = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-luxury-cream/30 to-white pt-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        {/* Demo Mode Notice */}
+        {polarConfig.demoMode && (
+          <div className="mb-8 bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
+            <p className="text-blue-800 text-sm">
+              <strong>Demo Mode:</strong> This is a simulated success page. 
+              Configure Polar to enable real payments.
+            </p>
+          </div>
+        )}
+
         {/* Success Icon */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-24 h-24 bg-green-100 rounded-full mb-6">

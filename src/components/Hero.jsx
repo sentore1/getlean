@@ -46,7 +46,7 @@ const Hero = () => {
               <div className="max-w-5xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-4">
                 <div className="text-center md:text-left">
                   <p className="text-sm text-white/80 mb-1">Starting from</p>
-                  <p className="text-2xl font-sans font-semibold text-white">$49<span className="text-base font-normal">/month</span></p>
+                  <p className="text-2xl font-sans font-semibold text-white">$15<span className="text-base font-normal">/month</span></p>
                 </div>
                 <button 
                   onClick={() => navigate('/pricing')}

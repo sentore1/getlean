@@ -1,0 +1,32 @@
+╔════════════════════════════════════════╗
+║   DO THIS NOW TO SEE YOUR APP WORK!   ║
+╚════════════════════════════════════════╝
+
+1. In your terminal, press: Ctrl+C
+
+2. Then type: npm run dev
+
+3. Press Enter
+
+4. Open your browser to the app
+
+5. Click on Pricing page
+
+6. Click "Get Started" button
+
+7. Enter your email
+
+8. You'll see it work! ✅
+
+═══════════════════════════════════════
+
+That's it! Everything is ready to test.
+
+The yellow banner saying "Demo Mode" 
+means it's working correctly without 
+Polar fully configured.
+
+To add real payments later, see:
+→ POLAR_SETUP_NOW.md
+
+═══════════════════════════════════════

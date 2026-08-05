@@ -35,6 +35,23 @@ export const getCurrentUser = async () => {
   return user
 }
 
+export const getUserProfile = async (userId) => {
+  const { data, error } = await supabase
+    .from('user_profiles')
+    .select('*')
+    .eq('id', userId)
+    .single()
+  return { data, error }
+}
+
+export const updateUserRole = async (userId, role) => {
+  const { data, error } = await supabase
+    .from('user_profiles')
+    .update({ role })
+    .eq('id', userId)
+  return { data, error }
+}
+
 // Workout Tracking
 export const saveWorkout = async (userId, workoutData) => {
   const { data, error } = await supabase
